@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Requirements & India Fintech Tech Stack: Fold + INDmoney Hybrid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght@0,400;0,500;1,400&family=Google+Sans+Flex:opsz,wght@6..144,400..700&display=swap" rel="stylesheet">
+<style>
+  /* Tier 3 Utilitarian · Answer-first compact hero · Ingestion -> Core PRD -> Stack -> Schema -> Compliance -> Sources · Google Sans Flex + Google Sans Code · Crisp White (#FFFFFF) + Cobalt (#1D4ED8/#1E3A8A) + Emerald (#059669/#065F46) · 0px radius · Single/Group Ledger · SVG pipeline + timeline bar chart */
+
+  :root {
+    --paper: #FFFFFF;
+    --ink: #111318;
+    --ink2: #2B303A;
+    --mute: #4B5563;
+    --hair: #E2E6EC;
+    --accent: #1D4ED8;
+    --accent-text: #1E3A8A;
+    --accent-2: #059669;
+    --accent-2-text: #065F46;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    padding: 64px clamp(24px, 10.4vw, 112px) 92px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .page-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 0;
+  }
+
+  .col-full {
+    grid-column: 1 / -1;
+  }
+
+  .col-main {
+    grid-column: 1 / -1;
+  }
+
+  .measure {
+    max-width: 68ch;
+  }
+
+  /* Hero */
+  .hero {
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  h1 {
+    margin: 0 0 18px;
+    font-size: clamp(34px, 4.2vw, 52px);
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    text-wrap: balance;
+    max-width: 24ch;
+  }
+
+  .deck {
+    margin: 0 0 28px;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink2);
+    max-width: 64ch;
+  }
+
+  .verdict-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hair);
+  }
+
+  .verdict-item {
+    padding-right: 12px;
+  }
+
+  .verdict-num {
+    display: block;
+    font-size: 28px;
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--accent-text);
+    margin-bottom: 6px;
+  }
+
+  .verdict-label {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--mute);
+  }
+
+  /* Sections */
+  .sec {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--hair);
+  }
+
+  .sec:first-of-type {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  h2 {
+    margin: 0 0 18px;
+    font-size: clamp(24px, 2.5vw, 32px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  h3 {
+    margin: 28px 0 10px;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  p {
+    margin: 0 0 16px;
+    color: var(--ink2);
+    max-width: 68ch;
+  }
+
+  a {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  a:hover {
+    color: var(--ink);
+  }
+
+  code {
+    font-family: 'Google Sans Code', ui-monospace, monospace;
+    font-size: 13.5px;
+    color: var(--ink);
+    background: #F3F5F8;
+    padding: 1px 5px;
+  }
+
+  /* Asymmetric Split */
+  .split {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+
+  .split-left {
+    grid-column: 1 / 5;
+  }
+
+  .split-right {
+    grid-column: 5 / 13;
+  }
+
+  /* Open 2/3-Column Strip */
+  .cols-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hair);
+  }
+
+  .cols-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 20px;
+  }
+
+  /* Lists */
+  ul, ol {
+    margin: 0 0 18px;
+    padding-left: 20px;
+    max-width: 68ch;
+    color: var(--ink2);
+  }
+
+  li {
+    margin-bottom: 10px;
+  }
+
+  li strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* Pull quote / callout */
+  .pull-quote {
+    margin: 36px 0;
+    padding: 20px 0 20px 24px;
+    border-left: 3px solid var(--accent);
+    font-size: 24px;
+    line-height: 1.35;
+    font-weight: 500;
+    color: var(--ink);
+    max-width: 44ch;
+  }
+
+  /* Tables (open, no zebra stripes) */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 24px 0 28px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 15px;
+  }
+
+  th {
+    font-family: 'Google Sans Code', ui-monospace, monospace;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--mute);
+    padding: 10px 14px 10px 0;
+    border-bottom: 2px solid var(--ink);
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 13px 14px 13px 0;
+    border-bottom: 1px solid var(--hair);
+    color: var(--ink2);
+    vertical-align: top;
+  }
+
+  td:first-child {
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .num {
+    font-family: 'Google Sans Code', ui-monospace, monospace;
+    font-size: 13.5px;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+
+  /* Figures & SVG */
+  figure {
+    margin: 28px 0 32px;
+    padding: 0;
+  }
+
+  .fig-title {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  figcaption {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--mute);
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Sources */
+  .sources-list {
+    padding-left: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--mute);
+  }
+
+  .sources-list li {
+    margin-bottom: 6px;
+  }
+
+  @media (max-width: 860px) {
+    .verdict-strip, .cols-3, .cols-2 {
+      grid-template-columns: 1fr;
+    }
+    .split-left, .split-right {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="page-grid">
+
+  <!-- HERO -->
+  <header class="col-full hero">
+    <h1>Hybrid ingestion and split-aware accounting beat pure Account Aggregator apps</h1>
+    <p class="deck">
+      A complete Product Requirements Document (PRD) and India fintech stack for a personal finance app combining Fold-style tracking, deep Slice and SMS/Email integration, mandatory Single vs. Group expense tagging, and INDmoney-grade credit card and net worth analytics.
+    </p>
+    <div class="verdict-strip">
+      <div class="verdict-item">
+        <span class="verdict-num">3-Stream</span>
+        <p class="verdict-label">Hybrid ingestion (AA + On-Device SMS + Gmail PDFs) closes Slice and unbilled credit card blind spots.</p>
+      </div>
+      <div class="verdict-item">
+        <span class="verdict-num">100% Tagged</span>
+        <p class="verdict-label">Every transfer requires a <code>SINGLE</code>, <code>GROUP</code>, or <code>SELF_TRANSFER</code> scope to stop double-counting.</p>
+      </div>
+      <div class="verdict-item">
+        <span class="verdict-num">2-Phase</span>
+        <p class="verdict-label">Launch MVP in weeks via CASParser + Gmail + SMS while RBI Account Aggregator FIU onboarding runs in parallel.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: WHY HYBRID -->
+  <section class="col-full sec">
+    <div class="split">
+      <div class="split-left">
+        <h2>Why Fold and pure-AA apps leave critical gaps</h2>
+      </div>
+      <div class="split-right">
+        <p>
+          <a href="https://fold.money/" target="_blank" rel="noopener noreferrer">Fold</a> relies exclusively on RBI’s Account Aggregator (AA) framework and explicitly avoids reading SMS (<a href="https://fold.money/faq" target="_blank" rel="noopener noreferrer">Fold FAQ</a>). While AA is secure and consent-driven, relying on it alone creates three friction points for Indian users: AA syncs lag behind real-time UPI alerts, <a href="https://casparser.in/blog/state-of-account-aggregator-2026/" target="_blank" rel="noopener noreferrer">AA excludes joint accounts and caps demat history at 2 years</a>, and credit card bills paid from external apps often require manual reconciliation (<a href="https://play.google.com/store/apps/details?id=money.fold.marble&hl=en_IN" target="_blank" rel="noopener noreferrer">Fold on Google Play</a>).
+        </p>
+        <p>
+          Integration with <strong>Slice</strong> highlights the same limitation. Following its merger with North East Small Finance Bank and May 2025 rebrand as <strong>Slice Small Finance Bank</strong>, Slice offers zero-balance savings, FDs, 1-second UPI, a credit card, and Slice Borrow (<a href="https://play.google.com/store/apps/details?id=indwin.c3.shareapp&hl=en_IN" target="_blank" rel="noopener noreferrer">Slice on Google Play</a>). Although Slice participates in AA (<a href="https://help.slice.bank.in/support/solutions/articles/84000396447-what-is-account-aggregator-aa-" target="_blank" rel="noopener noreferrer">Slice Help</a>), it exposes no public consumer OAuth API for third-party trackers—only a merchant API (<a href="https://apis.io/providers/slice-cards/" target="_blank" rel="noopener noreferrer">APIs.io</a>). Bridging Slice, unbilled card swipes, and itemized merchant bills requires combining AA with on-device SMS and Gmail parsing.
+        </p>
+      </div>
+    </div>
+
+    <figure>
+      <div class="fig-title">Three-stream ingestion merges into one deduplicated, split-aware ledger</div>
+      <svg viewBox="0 0 700 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture diagram showing Account Aggregator, On-Device SMS, and Email Sync feeding into a Deduplication and Single vs Group Split Engine and Unified Ledger">
+        <rect x="20" y="20" width="190" height="72" rx="8" fill="#F3F5F8" stroke="#D1D5DB" stroke-width="1"/>
+        <text x="115" y="48" text-anchor="middle" font-family="Google Sans Flex, sans-serif" font-size="15" font-weight="600" fill="#111318">AA + CAS Sync</text>
+        <text x="115" y="70" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="12.5" fill="#4B5563">Banks, Slice SFB, Demat</text>
+
+        <rect x="255" y="20" width="190" height="72" rx="8" fill="#F3F5F8" stroke="#D1D5DB" stroke-width="1"/>
+        <text x="350" y="48" text-anchor="middle" font-family="Google Sans Flex, sans-serif" font-size="15" font-weight="600" fill="#111318">On-Device SMS</text>
+        <text x="350" y="70" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="12.5" fill="#4B5563">UPI, Slice, Card Alerts</text>
+
+        <rect x="490" y="20" width="190" height="72" rx="8" fill="#F3F5F8" stroke="#D1D5DB" stroke-width="1"/>
+        <text x="585" y="48" text-anchor="middle" font-family="Google Sans Flex, sans-serif" font-size="15" font-weight="600" fill="#111318">Gmail / IMAP Sync</text>
+        <text x="585" y="70" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="12.5" fill="#4B5563">CC PDFs, CAS, Invoices</text>
+
+        <!-- Connectors -->
+        <path d="M 115 92 L 115 122 L 265 122 L 265 152" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M 350 92 L 350 152" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M 585 92 L 585 122 L 435 122 L 435 152" fill="none" stroke="#4B5563" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+        <!-- Focal Engine -->
+        <rect x="150" y="152" width="400" height="58" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+        <text x="350" y="177" text-anchor="middle" font-family="Google Sans Flex, sans-serif" font-size="15" font-weight="600" fill="#1E3A8A">Deduplication &amp; Single vs. Group Engine</text>
+        <text x="350" y="197" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="12.5" fill="#1E3A8A">UTR Match · Merchant Enrichment · Split Receivables</text>
+
+        <line x1="350" y1="210" x2="350" y2="232" stroke="#1D4ED8" stroke-width="1.5"/>
+
+        <!-- Output -->
+        <rect x="70" y="232" width="560" height="46" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.25"/>
+        <text x="350" y="259" text-anchor="middle" font-family="Google Sans Flex, sans-serif" font-size="14.5" font-weight="600" fill="#065F46">Unified Ledger: True Net Spend · Card Billed/Unbilled · INDmoney Net Worth</text>
+      </svg>
+      <figcaption>Data pipeline combining settled AA/CAS records with real-time SMS alerts and itemized Gmail statements.</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 2: PRD CORE MODULES -->
+  <section class="col-full sec">
+    <h2>Product requirements across five core modules</h2>
+    <p class="measure">
+      The product targets young salaried professionals and active UPI/credit card users in India who split expenses frequently with flatmates, friends, or colleagues and invest across multiple brokers.
+    </p>
+
+    <div class="cols-3">
+      <div>
+        <h3>1. Slice &amp; Multi-Source Ingestion</h3>
+        <ul>
+          <li><strong>Slice SFB &amp; UPI:</strong> Sync Slice savings balances via AA where supported, and capture instant Slice UPI, Card, and Borrow EMIs via SMS/push alerts and monthly Slice PDF statements from Gmail.</li>
+          <li><strong>Itemized Receipts:</strong> Parse Swiggy, Zomato, Amazon, and Flipkart order emails to attach line-item context to generic UPI debits.</li>
+          <li><strong>Zero-Loss Dedup:</strong> Merge SMS, Email, and AA records into one canonical transaction without duplicates.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>2. Mandatory Single vs. Group</h3>
+        <ul>
+          <li><strong>Non-Nullable Scope:</strong> Every debit or transfer must be tagged <code>SINGLE</code>, <code>GROUP</code>, or <code>SELF_TRANSFER</code> (via smart rules + one-tap inbox triage).</li>
+          <li><strong>Split Accounting:</strong> Record <code>total_paid</code>, <code>your_share</code>, and <code>participants</code>. Personal budgets count only <code>your_share</code>.</li>
+          <li><strong>Reimbursement Linking:</strong> Incoming UPI credits from friends link to the parent <code>GROUP</code> expense, reducing receivables rather than inflating income.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>3. Fold-Style Budgeting</h3>
+        <ul>
+          <li><strong>Auto-Categorization:</strong> Merchant MCC + UPI VPA + email invoice rules classify spends automatically.</li>
+          <li><strong>Recurring &amp; Subscriptions:</strong> Detect rent, SIPs, OTT renewals, and EMI schedules with price-hike alerts.</li>
+          <li><strong>Safe-to-Spend:</strong> Show liquid cash minus upcoming 14-day card bills and EMIs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cols-2">
+      <div>
+        <h3>4. Credit Card Intelligence</h3>
+        <p>
+          Mirror <a href="https://www.indmoney.com/networth/track-credit-card-bills" target="_blank" rel="noopener noreferrer">INDmoney’s credit card risk tracking</a> while fixing external payment sync:
+        </p>
+        <ul>
+          <li><strong>Billed vs. Unbilled Split:</strong> Parse monthly PDF statements for <em>Total Due</em>, <em>Minimum Due</em>, and <em>Due Date</em>, while SMS tracks unbilled swipes live.</li>
+          <li><strong>Utilization &amp; Traps:</strong> Alert when per-card or aggregate Credit Utilization exceeds 30% (<a href="https://www.indmoney.com/check-free-credit-score" target="_blank" rel="noopener noreferrer">INDmoney</a>), and flag forex markups, GST, or finance charges.</li>
+          <li><strong>Auto-Settled Bills:</strong> Any UPI/NEFT/BBPS payment matching a card due amount automatically clears the card liability as a <code>SELF_TRANSFER</code>.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>5. INDmoney-Style Net Worth Engine</h3>
+        <p>
+          Track total assets minus total liabilities, adjusted for unsettled group splits (<a href="https://www.indmoney.com/networth" target="_blank" rel="noopener noreferrer">INDmoney Net Worth</a>):
+        </p>
+        <ul>
+          <li><strong>All Indian Asset Classes:</strong> Savings &amp; FDs, Indian/US stocks, Mutual Funds, EPF, NPS (Tier I &amp; II), bonds/SGBs, ESOPs, gold, and real estate.</li>
+          <li><strong>Analytics &amp; Goals:</strong> Portfolio XIRR vs. Nifty/blended benchmarks, sector/market-cap exposure, and goal-linked SIP gap tracking.</li>
+          <li><strong>Household View:</strong> Optional Personal vs. Family toggle (<a href="https://www.indmoney.com/networth/family-accounts" target="_blank" rel="noopener noreferrer">INDmoney Family Accounts</a>) with permissioned member invites.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: INDIA FINTECH TECH STACK -->
+  <section class="col-full sec">
+    <h2>Recommended India fintech tech stack</h2>
+    <p class="measure">
+      A critical 2025–2026 ecosystem shift shapes this stack: SEBI and AMFI shut down the MFcentral API in September 2025 (<a href="https://casparser.in/blog/mfcentral-alternative/" target="_blank" rel="noopener noreferrer">CASParser Blog</a>), pushing wealth platforms toward Account Aggregator or structured CAS PDF parsing. Because AA FIU onboarding takes 5–10 months and requires a regulated entity (<a href="https://casparser.in/comparison/" target="_blank" rel="noopener noreferrer">CASParser Comparison</a>), shipping with <strong>CASParser + Gmail + On-Device SMS</strong> first lets you launch in weeks while AA certification proceeds in parallel.
+    </p>
+
+    <figure>
+      <div class="fig-title">CAS and Gmail parsing ship in weeks while Account Aggregator takes 5 to 10 months</div>
+      <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart comparing implementation time in weeks across data ingestion rails">
+        <!-- Gridlines -->
+        <line x1="210" y1="24" x2="210" y2="212" stroke="#E2E6EC" stroke-width="1"/>
+        <line x1="320" y1="24" x2="320" y2="212" stroke="#E2E6EC" stroke-width="1"/>
+        <line x1="430" y1="24" x2="430" y2="212" stroke="#E2E6EC" stroke-width="1"/>
+        <line x1="540" y1="24" x2="540" y2="212" stroke="#E2E6EC" stroke-width="1"/>
+        <line x1="650" y1="24" x2="650" y2="212" stroke="#E2E6EC" stroke-width="1"/>
+
+        <!-- X Axis Labels -->
+        <text x="210" y="232" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="12.5" fill="#4B5563">0w</text>
+        <text x="320" y="232" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="12.5" fill="#4B5563">10w</text>
+        <text x="430" y="232" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="12.5" fill="#4B5563">20w</text>
+        <text x="540" y="232" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="12.5" fill="#4B5563">30w</text>
+        <text x="650" y="232" text-anchor="middle" font-family="Google Sans Code, monospace" font-size="12.5" fill="#4B5563">40w</text>
+
+        <!-- Row 1: CASParser -->
+        <text x="196" y="48" text-anchor="end" font-family="Google Sans Flex, sans-serif" font-size="14" font-weight="500" fill="#111318">CASParser (CDSL/NSDL/MF)</text>
+        <rect x="210" y="32" width="18" height="24" fill="#059669"/>
+        <text x="236" y="49" font-family="Google Sans Code, monospace" font-size="13" fill="#065F46">~1–2 wks (₹999/mo)</text>
+
+        <!-- Row 2: Gmail PDF/Invoice -->
+        <text x="196" y="96" text-anchor="end" font-family="Google Sans Flex, sans-serif" font-size="14" font-weight="500" fill="#111318">Gmail OAuth + CC PDF Parser</text>
+        <rect x="210" y="80" width="44" height="24" fill="#059669"/>
+        <text x="262" y="97" font-family="Google Sans Code, monospace" font-size="13" fill="#065F46">~3–4 wks (CASA audit)</text>
+
+        <!-- Row 3: On-Device SMS -->
+        <text x="196" y="144" text-anchor="end" font-family="Google Sans Flex, sans-serif" font-size="14" font-weight="500" fill="#111318">Android On-Device SMS</text>
+        <rect x="210" y="128" width="55" height="24" fill="#1D4ED8"/>
+        <text x="273" y="145" font-family="Google Sans Code, monospace" font-size="13" fill="#1E3A8A">~4–5 wks (Play review)</text>
+
+        <!-- Row 4: RBI AA FIU -->
+        <text x="196" y="192" text-anchor="end" font-family="Google Sans Flex, sans-serif" font-size="14" font-weight="500" fill="#111318">RBI Account Aggregator (FIU)</text>
+        <rect x="210" y="176" width="352" height="24" fill="#1D4ED8"/>
+        <text x="570" y="193" font-family="Google Sans Code, monospace" font-size="13" fill="#1E3A8A">20–40 wks (₹5–25L+)</text>
+      </svg>
+      <figcaption>Estimated engineering + regulatory timeline in weeks. Source: <a href="https://casparser.in/comparison/" target="_blank" rel="noopener noreferrer">CASParser AA Comparison</a> and Google Play review timelines.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Layer / Domain</th>
+            <th>Recommended Stack / Provider</th>
+            <th>Why It Fits &amp; Tradeoffs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mobile App</td>
+            <td>Flutter or React Native (with Kotlin native module)</td>
+            <td>Single codebase for iOS/Android; native Kotlin module handles Android <code>READ_SMS</code> / <code>NotificationListenerService</code> locally.</td>
+          </tr>
+          <tr>
+            <td>Backend &amp; Ledger DB</td>
+            <td>Python (FastAPI) or Go + PostgreSQL + TimescaleDB</td>
+            <td>PostgreSQL enforces ACID double-entry ledger invariants; TimescaleDB stores daily net worth &amp; NAV time-series.</td>
+          </tr>
+          <tr>
+            <td>Bank &amp; Slice SFB Sync</td>
+            <td>Multi-AA TSP: <a href="https://setu.co/credit-infrastructure/credit-intelligence/account-aggregator-api" target="_blank" rel="noopener noreferrer">Setu AA</a> or Finvu (via <a href="https://sahamati.org.in/technology-service-provider-tsp/" target="_blank" rel="noopener noreferrer">Sahamati</a>)</td>
+            <td>Single API across 100+ FIPs including Slice SFB; requires regulated entity / FIU registration and Sahamati audit.</td>
+          </tr>
+          <tr>
+            <td>CDSL / NSDL / MF / NPS</td>
+            <td><a href="https://casparser.in/fintech/" target="_blank" rel="noopener noreferrer">CASParser API</a> (MVP) + AA FIPs (Phase 2)</td>
+            <td>Parses CDSL, NSDL, CAMS, and KFintech CAS PDFs across 9 asset classes (equities, MFs, bonds, NPS, AIFs) with 50+ yrs history.</td>
+          </tr>
+          <tr>
+            <td>EPFO Sync</td>
+            <td>EPFO Passbook / UAN Consent Flow or Finbox/Setu</td>
+            <td>Pulls employee + employer PF balances and monthly contributions into the Retirement bucket.</td>
+          </tr>
+          <tr>
+            <td>Email &amp; CC Statements</td>
+            <td>Gmail API (restricted <code>gmail.readonly</code>) + PyMuPDF / LLM fallback</td>
+            <td>Extracts password-protected bank/Slice/CC PDFs (using PAN/DOB rule) and itemized Swiggy/Zomato/Amazon receipts.</td>
+          </tr>
+          <tr>
+            <td>Real-Time SMS / Push</td>
+            <td>On-device Kotlin Regex + TFLite classifier</td>
+            <td>Parses bank/UPI/Slice alerts locally in milliseconds; drops OTPs in memory without disk writes or server upload.</td>
+          </tr>
+          <tr>
+            <td>CC Bill Pay (Optional)</td>
+            <td>NPCI Bharat Connect (BBPS) via Setu / Razorpay</td>
+            <td>Lets users pay any card bill inside the app, mirroring Fold’s BBPS flow (<a href="https://fold.money/faq" target="_blank" rel="noopener noreferrer">Fold FAQ</a>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4: DATA MODEL & DEDUPLICATION -->
+  <section class="col-full sec">
+    <h2>Unified ledger schema and deduplication logic</h2>
+    <p class="measure">
+      Instead of storing SMS, Email, and AA entries as separate lists, ingest them into a <code>raw_events</code> staging table and resolve them into a single canonical <code>transactions</code> table. Match events using a composite score over <code>(amount_paise, timestamp ±5 min, account_last4, utrrn_or_upi_ref)</code>. When AA settles a transaction 2–24 hours after an SMS alert, promote the AA record to authoritative status while preserving the SMS timestamp and Email merchant line-items.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>User Action</th>
+            <th>Expense View (<code>your_share</code>)</th>
+            <th>Credit Card Liability</th>
+            <th>Net Worth Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Swipe ₹4,000 Dinner (<code>GROUP</code>, 4-way)</td>
+            <td class="num">₹1,000 Dining</td>
+            <td class="num">+₹4,000 Unbilled</td>
+            <td class="num">−₹1,000 (Debt −₹4k, Recv +₹3k)</td>
+          </tr>
+          <tr>
+            <td>Friends pay ₹3,000 via Slice UPI</td>
+            <td class="num">₹0 Income (Linked)</td>
+            <td class="num">Unchanged</td>
+            <td class="num">₹0 (Slice Cash +₹3k, Recv −₹3k)</td>
+          </tr>
+          <tr>
+            <td>Pay ₹4,000 CC Bill (<code>SELF_TRANSFER</code>)</td>
+            <td class="num">₹0 Expense</td>
+            <td class="num">−₹4,000 Settled</td>
+            <td class="num">₹0 (Bank −₹4k, CC Debt −₹4k)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <blockquote class="pull-quote">
+      Treating friend reimbursements as receivable settlements—not income—keeps your monthly burn rate and savings rate mathematically honest.
+    </blockquote>
+  </section>
+
+  <!-- SECTION 5: COMPLIANCE & ROLLOUT -->
+  <section class="col-full sec">
+    <h2>Compliance, Google Play rules, and phased rollout</h2>
+    <div class="cols-2">
+      <div>
+        <h3>Google Play SMS &amp; Gmail Policies</h3>
+        <p>
+          Google Play explicitly permits <code>READ_SMS</code> and <code>RECEIVE_SMS</code> under the <strong>SMS-based money management</strong> category for expense trackers, provided you submit a Permissions Declaration Form, supply a review video, feature SMS tracking prominently in your Play listing, and <strong>never sell SMS data, run market research, or use broad SMS access for OTP autofill</strong> (<a href="https://pouchly.in/blog/google-play-sms-permission-policy-expense-trackers" target="_blank" rel="noopener noreferrer">Pouchly Play Policy Analysis</a>).
+        </p>
+        <p>
+          For Gmail, restricted <code>gmail.readonly</code> scopes require an annual Google CASA (Cloud Application Security Assessment) Tier 2/3 audit. On iOS—where SMS reading is blocked—rely on Gmail PDF/alert sync, AA, and an iOS Share Sheet / Widget quick-tagger.
+        </p>
+      </div>
+      <div>
+        <h3>Recommended 2-Phase Rollout</h3>
+        <ol>
+          <li><strong>Phase 1 — MVP (Weeks 1–8):</strong> Launch Android app with On-Device SMS parser (covering Slice, UPI, and major banks), Gmail CC statement &amp; CAS PDF import via <a href="https://casparser.in/" target="_blank" rel="noopener noreferrer">CASParser</a>, mandatory <code>SINGLE</code>/<code>GROUP</code> tagging, and the Credit Card + Net Worth dashboard.</li>
+          <li><strong>Phase 2 — Scale (Months 3–9):</strong> Complete RBI AA FIU + <a href="https://setu.co/credit-infrastructure/credit-intelligence/account-aggregator-api" target="_blank" rel="noopener noreferrer">Setu TSP</a> integration for automated bank/Slice SFB sync (unlocking full iOS parity), add EPFO automated sync, BBPS bill pay, and Household/Family net worth views.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="col-full sec">
+    <h2>Sources</h2>
+    <ol class="sources-list">
+      <li><a href="https://fold.money/" target="_blank" rel="noopener noreferrer">Fold Money — Expense Tracker, Net Worth and Money Manager for India</a></li>
+      <li><a href="https://fold.money/faq" target="_blank" rel="noopener noreferrer">Fold FAQ — Safety, Account Aggregator, Credit Cards, and Bharat Connect</a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=money.fold.marble&hl=en_IN" target="_blank" rel="noopener noreferrer">Fold: Expense Tracker &amp; Budget — Google Play Store</a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=indwin.c3.shareapp&hl=en_IN" target="_blank" rel="noopener noreferrer">Slice: UPI, Credit Card &amp; Bank — Google Play Store</a></li>
+      <li><a href="https://help.slice.bank.in/support/solutions/articles/84000396447-what-is-account-aggregator-aa-" target="_blank" rel="noopener noreferrer">Slice Help — What is Account Aggregator (AA)?</a></li>
+      <li><a href="https://apis.io/providers/slice-cards/" target="_blank" rel="noopener noreferrer">APIs.io — Slice Small Finance Bank API Profile</a></li>
+      <li><a href="https://www.indmoney.com/networth" target="_blank" rel="noopener noreferrer">INDmoney — Net Worth Tracker (Assets, Liabilities &amp; Goals)</a></li>
+      <li><a href="https://www.indmoney.com/networth/track-credit-card-bills" target="_blank" rel="noopener noreferrer">INDmoney — Credit Card Bills &amp; Risk Tracker</a></li>
+      <li><a href="https://www.indmoney.com/networth/family-accounts" target="_blank" rel="noopener noreferrer">INDmoney — Family Accounts Net Worth</a></li>
+      <li><a href="https://www.indmoney.com/check-free-credit-score" target="_blank" rel="noopener noreferrer">INDmoney — Credit Score &amp; 30% Utilization Guidelines</a></li>
+      <li><a href="https://setu.co/credit-infrastructure/credit-intelligence/account-aggregator-api" target="_blank" rel="noopener noreferrer">Setu — Multi-AA Gateway &amp; Account Aggregator API</a></li>
+      <li><a href="https://sahamati.org.in/technology-service-provider-tsp/" target="_blank" rel="noopener noreferrer">Sahamati — Technology Service Providers (TSP) in AA</a></li>
+      <li><a href="https://casparser.in/comparison/" target="_blank" rel="noopener noreferrer">CASParser — CASParser vs. Account Aggregator vs. MFcentral Comparison</a></li>
+      <li><a href="https://casparser.in/blog/mfcentral-alternative/" target="_blank" rel="noopener noreferrer">CASParser Blog — MFcentral API Shutdown (Sept 2025) &amp; Alternatives</a></li>
+      <li><a href="https://casparser.in/blog/state-of-account-aggregator-2026/" target="_blank" rel="noopener noreferrer">CASParser Blog — State of Account Aggregator in 2026</a></li>
+      <li><a href="https://pouchly.in/blog/google-play-sms-permission-policy-expense-trackers" target="_blank" rel="noopener noreferrer">Pouchly — Google Play’s SMS Permission Rules for Expense Trackers</a></li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>
